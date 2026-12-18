@@ -10,6 +10,15 @@ class MultifieldUnitTestCase extends MultifieldTestBase {
     );
   }
 
+  /**
+   * Views indexes joins by base table, even for entities without a table.
+   */
+  public function testMultifieldViewsTableKey() {
+    $info = multifield_entity_info();
+    $this->assertIdentical($info['multifield']['base table'], '');
+    $this->assertFalse(isset($info['multifield']['revision table']));
+  }
+
   public function testMultifieldField() {
     $multifield_field = array(
       'field_name' => 'test',
